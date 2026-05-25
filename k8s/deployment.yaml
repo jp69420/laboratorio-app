@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: laboratorio-app
+  template:
+    metadata:
+      labels:
+        app: laboratorio-app
+    spec:
+      containers:
+      - name: laboratorio-app
+        image: jupdcuc/laboratorio-app:latest
+        ports:
+        - containerPort: 3000
